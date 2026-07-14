@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page - Lunova LLC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container py-5">
+        <h1>Test Page</h1>
+        <div class="alert alert-info">
+            <p>This is a test page to verify the website setup.</p>
+        </div>
+        
+        <h2>Image Test</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <img src="../1/3f95f8e3-f8a0-4bd3-8785-0f6e2c651cde.jpg" alt="Test Image 1" class="img-fluid">
+            </div>
+            <div class="col-md-4">
+                <img src="../2/bbc59514-587e-49b7-912c-9bfb6cdf07d2.jpg" alt="Test Image 2" class="img-fluid">
+            </div>
+            <div class="col-md-4">
+                <img src="../3/a94c89f3-9ff6-4b25-8744-59aa5b04f691.jpg" alt="Test Image 3" class="img-fluid">
+            </div>
+        </div>
+        
+        <h2 class="mt-4">Links Test</h2>
+        <ul>
+            <li><a href="index.html">Home Page</a></li>
+            <li><a href="products.html">Products Page</a></li>
+            <li><a href="about.html">About Us Page</a></li>
+            <li><a href="contact.html">Contact Us Page</a></li>
+            <li><a href="cart.html">Cart Page</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="shipping.html">Shipping Policy</a></li>
+            <li><a href="terms.html">Terms and Conditions</a></li>
+            <li><a href="returns.html">Returns and Refunds Policy</a></li>
+        </ul>
+        
+        <h2 class="mt-4">JavaScript Test</h2>
+        <div id="js-test-result">JavaScript not loaded</div>
+        
+        <h2 class="mt-4">CSS Test</h2>
+        <div class="alert alert-success">
+            <p>If this alert is green, CSS is working correctly.</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('js-test-result').textContent = 'JavaScript is working!';
+        document.getElementById('js-test-result').className = 'alert alert-success';
+    </script>
+</body>
+</html>
