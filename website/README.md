@@ -45,13 +45,13 @@ website/
 
 ## Product Images
 
-The website uses product images from the following folders:
-- `../1/` - Product 1 images
-- `../2/` - Product 2 images
-- `../3/` - Product 3 images
-- `../4/` - Product 4 images (Note: Contains .avif files)
-- `../5/` - Product 5 images
-- `../6/` - Product 6 images
+The website uses product images from the following folders (moved inside `website/` so they are included in deployment):
+- `1/` - Product 1 images
+- `2/` - Product 2 images
+- `3/` - Product 3 images
+- `4/` - Product 4 images (Note: Contains .avif files)
+- `5/` - Product 5 images
+- `6/` - Product 6 images
 
 ## How to Use
 

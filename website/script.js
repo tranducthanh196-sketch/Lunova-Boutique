@@ -1,3 +1,10 @@
+// Local SVG fallback for broken product images (no external service dependency)
+function imgFallback(el, w, h, text) {
+    el.onerror = null; // prevent retry loop if this handler ever fires again
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="#e9ecef"/><text x="50%" y="50%" font-family="Arial, sans-serif" font-size="${Math.max(12, Math.round(h / 10))}" fill="#6c757d" text-anchor="middle" dominant-baseline="middle">${text}</text></svg>`;
+    el.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+
 // Product Data
 const products = [
     {
@@ -7,10 +14,10 @@ const products = [
         originalPrice: 89.99,
         salePrice: 69.99,
         images: [
-            "../1/3f95f8e3-f8a0-4bd3-8785-0f6e2c651cde.jpg",
-            "../1/0dd635a3-9576-4360-80bf-c400d4d2136b.jpg",
-            "../1/27dc2dea-ad00-4ab1-9eee-4c1dd29fdcdc.jpg",
-            "../1/474a6a59-6c1b-4e90-b21d-f1d255373b4a.jpg"
+            "1/3f95f8e3-f8a0-4bd3-8785-0f6e2c651cde.jpg",
+            "1/0dd635a3-9576-4360-80bf-c400d4d2136b.jpg",
+            "1/27dc2dea-ad00-4ab1-9eee-4c1dd29fdcdc.jpg",
+            "1/474a6a59-6c1b-4e90-b21d-f1d255373b4a.jpg"
         ],
         variants: ["Black", "White", "Silver"]
     },
@@ -21,10 +28,10 @@ const products = [
         originalPrice: 129.99,
         salePrice: 99.99,
         images: [
-            "../2/bbc59514-587e-49b7-912c-9bfb6cdf07d2.jpg",
-            "../2/1055a938-6b98-4703-b224-452604a7a969.jpg",
-            "../2/30cfa57b-019f-444c-b70a-6d288c808056.jpg",
-            "../2/b2dee48d-5179-41cb-91dc-6890f07c248d.jpg"
+            "2/bbc59514-587e-49b7-912c-9bfb6cdf07d2.jpg",
+            "2/1055a938-6b98-4703-b224-452604a7a969.jpg",
+            "2/30cfa57b-019f-444c-b70a-6d288c808056.jpg",
+            "2/b2dee48d-5179-41cb-91dc-6890f07c248d.jpg"
         ],
         variants: ["Oak", "Walnut", "Cherry"]
     },
@@ -35,10 +42,10 @@ const products = [
         originalPrice: 149.99,
         salePrice: 119.99,
         images: [
-            "../3/a94c89f3-9ff6-4b25-8744-59aa5b04f691.jpg",
-            "../3/028f71de-de26-4130-82cb-7b24b57c394e.jpg",
-            "../3/76922236-391d-4837-b523-9d9274adf6eb.jpg",
-            "../3/9589e322-1707-4345-ac5c-2c481cd715a5.jpg"
+            "3/a94c89f3-9ff6-4b25-8744-59aa5b04f691.jpg",
+            "3/028f71de-de26-4130-82cb-7b24b57c394e.jpg",
+            "3/76922236-391d-4837-b523-9d9274adf6eb.jpg",
+            "3/9589e322-1707-4345-ac5c-2c481cd715a5.jpg"
         ],
         variants: ["Brushed Steel", "Matte Black", "Copper"]
     },
@@ -49,10 +56,10 @@ const products = [
         originalPrice: 179.99,
         salePrice: 149.99,
         images: [
-            "../5/ffcab7ec-a440-4033-b903-07e9a67f4703.jpg",
-            "../5/04106815-356b-4131-8809-fbe695cdc697.jpg",
-            "../5/31209b4a-0f0a-4cf7-becc-e6d8ccc9ba46.jpg",
-            "../5/8bf7d5d8-f2b2-4a29-9515-a9fb98efa882.jpg"
+            "5/ffcab7ec-a440-4033-b903-07e9a67f4703.jpg",
+            "5/04106815-356b-4131-8809-fbe695cdc697.jpg",
+            "5/31209b4a-0f0a-4cf7-becc-e6d8ccc9ba46.jpg",
+            "5/8bf7d5d8-f2b2-4a29-9515-a9fb98efa882.jpg"
         ],
         variants: ["Abstract", "Geometric", "Floral"]
     },
@@ -63,10 +70,10 @@ const products = [
         originalPrice: 199.99,
         salePrice: 169.99,
         images: [
-            "../6/2f3a0310-aceb-4bb6-ba27-7ac8135d4c1d.jpg",
-            "../6/2896cbef-8756-40cc-829a-641a94dc5126.jpg",
-            "../6/44a41ffe-35bd-4ed6-8e62-2d028cddfaf1.jpg",
-            "../6/fe39dd0a-68f1-4fac-8312-85acae9645ad.jpg"
+            "6/2f3a0310-aceb-4bb6-ba27-7ac8135d4c1d.jpg",
+            "6/2896cbef-8756-40cc-829a-641a94dc5126.jpg",
+            "6/44a41ffe-35bd-4ed6-8e62-2d028cddfaf1.jpg",
+            "6/fe39dd0a-68f1-4fac-8312-85acae9645ad.jpg"
         ],
         variants: ["Silver", "Black", "White"]
     },
@@ -77,10 +84,10 @@ const products = [
         originalPrice: 249.99,
         salePrice: 199.99,
         images: [
-            "../5/916aab7f-ebc6-46b3-bfaa-fe479ca5f611.jpg",
-            "../5/93aafa0b-8c0c-4bb6-959e-d4288bd4789e.jpg",
-            "../5/175861-93aafa0b-8c0c-4bb6-959e-d4288bd4789e.jpg",
-            "../5/23c1e30e-4fda-456c-926d-fcee832ab534.jpg"
+            "5/916aab7f-ebc6-46b3-bfaa-fe479ca5f611.jpg",
+            "5/93aafa0b-8c0c-4bb6-959e-d4288bd4789e.jpg",
+            "5/175861-93aafa0b-8c0c-4bb6-959e-d4288bd4789e.jpg",
+            "5/23c1e30e-4fda-456c-926d-fcee832ab534.jpg"
         ],
         variants: ["Mahogany", "Cherry", "Oak"]
     }
@@ -133,7 +140,7 @@ function createProductCard(product) {
     return `
         <div class="col-md-4">
             <div class="product-card">
-                <img src="${product.images[0]}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300x250?text=Wall+Clock'">
+                <img src="${product.images[0]}" alt="${product.name}" onerror="imgFallback(this,300,250,'Wall Clock')">
                 <span class="badge bg-danger position-absolute top-0 end-0 m-2">-${discount}%</span>
                 <h3>${product.name}</h3>
                 <div class="price">
@@ -166,7 +173,7 @@ function loadProductDetail() {
     const mainImage = document.getElementById('main-product-image');
     mainImage.src = product.images[0];
     mainImage.onerror = function() {
-        this.src = 'https://via.placeholder.com/500x400?text=Wall+Clock';
+        imgFallback(this, 500, 400, 'Wall Clock');
     };
     
     // Load thumbnails
@@ -175,7 +182,7 @@ function loadProductDetail() {
         <div class="col-3">
             <img src="${image}" alt="Thumbnail ${index + 1}" 
                  class="${index === 0 ? 'active' : ''}" 
-                 onerror="this.src='https://via.placeholder.com/80x80?text=IMG'"
+                 onerror="imgFallback(this,80,80,'IMG')"
                  onclick="changeMainImage('${image}', this)">
         </div>
     `).join('');
@@ -271,7 +278,7 @@ function loadCart() {
     
     cartItemsContainer.innerHTML = cart.map((item, index) => `
         <div class="cart-item">
-            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/100x100?text=Clock'">
+            <img src="${item.image}" alt="${item.name}" onerror="imgFallback(this,100,100,'Clock')">
             <div class="cart-item-details">
                 <div class="cart-item-title">${item.name}</div>
                 <div class="cart-item-variant">Variant: ${item.variant}</div>
