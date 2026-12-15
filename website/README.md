@@ -17,7 +17,7 @@ A complete e-commerce website for selling wall clocks, built with HTML, CSS, Boo
 - **Company Name**: Lunova LLC
 - **Website**: lunovaboutique.com
 - **Email**: support@lunovaboutique.com
-- **Phone**: +1 (719) 581-2843
+- **Phone**: +1 (347) 807-1725
 - **Address**: 1500 N Grant St Suite N, Denver, CO 80203, United States
 - **Business Hours**: 9 AM - 5 PM
 - **Language**: English
@@ -192,7 +192,7 @@ Potential improvements for the website:
 
 For questions or issues, contact:
 - Email: support@lunovaboutique.com
-- Phone: +1 (719) 581-2843
+- Phone: +1 (347) 807-1725
 
 ---
 
